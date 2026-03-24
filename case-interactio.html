@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Interactio — Case Study · Hanna Prakapovich</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet"/>
+<style>
+:root{--bg:#F8F7F4;--ink:#16151A;--ink-soft:#5E5C66;--ink-ghost:#AEACB6;--accent:#6B4EAF;--accent-mid:#8B6FCA;--accent-light:#EDE8F8;--card-bg:#EEEAF6;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:22px 56px;background:rgba(248,247,244,0.92);backdrop-filter:blur(14px);border-bottom:1px solid rgba(22,21,26,0.08);}
+.nav-logo{font-family:'Montserrat',sans-serif;font-size:16px;font-weight:700;color:var(--ink);text-decoration:none;}
+.nav-back{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink-soft);text-decoration:none;transition:color .2s;}
+.nav-back:hover{color:var(--ink);}
+.nav-back:hover svg{transform:translateX(-3px);}
+.nav-back svg{transition:transform .2s;}
+.case-hero{min-height:92vh;background:var(--ink);color:white;display:flex;flex-direction:column;justify-content:flex-end;padding:140px 56px 80px;position:relative;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 70% 40%,rgba(107,78,175,.35) 0%,transparent 60%),radial-gradient(ellipse at 20% 80%,rgba(107,78,175,.15) 0%,transparent 50%);}
+.hero-label{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-mid);margin-bottom:24px;display:flex;align-items:center;gap:12px;opacity:0;animation:fadeUp .6s .2s forwards;}
+.hero-label::before{content:'';width:28px;height:1px;background:var(--accent-mid);}
+.hero-title{font-family:'Montserrat',sans-serif;font-size:clamp(40px,6vw,80px);font-weight:900;line-height:1;letter-spacing:-.03em;max-width:900px;margin-bottom:40px;opacity:0;animation:fadeUp .7s .35s forwards;}
+.hero-title .a{color:var(--accent-mid);}
+.nda{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);padding:6px 14px;border-radius:100px;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:32px;width:fit-content;}
+.hero-meta{display:flex;gap:48px;flex-wrap:wrap;padding-top:40px;border-top:1px solid rgba(255,255,255,.1);opacity:0;animation:fadeUp .6s .55s forwards;}
+.ml{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:6px;}
+.mv{font-size:15px;color:rgba(255,255,255,.85);}
+.body{max-width:1200px;margin:0 auto;padding:0 56px;}
+.sec{padding:96px 0;}
+.sec+.sec{border-top:1px solid rgba(22,21,26,.08);}
+.ey{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:16px;display:flex;align-items:center;gap:10px;}
+.ey::before{content:'';width:20px;height:1px;background:var(--accent);}
+.sh{font-family:'Montserrat',sans-serif;font-size:clamp(24px,2.8vw,38px);font-weight:800;line-height:1.1;letter-spacing:-.025em;color:var(--ink);margin-bottom:28px;max-width:720px;}
+.sh .a{color:var(--accent);}
+.sb{font-size:16px;line-height:1.8;color:var(--ink-soft);font-weight:300;max-width:680px;margin-bottom:20px;}
+.sb strong{color:var(--ink);font-weight:500;}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start;}
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;}
+.two-tight{display:grid;grid-template-columns:1fr 1fr;gap:3px;}
+.callout{background:var(--accent-light);border-left:3px solid var(--accent);padding:28px 32px;border-radius:0 6px 6px 0;margin:32px 0;}
+.callout p{font-size:15px;line-height:1.7;color:var(--ink-soft);font-weight:300;}
+.callout p strong{color:var(--accent);font-weight:600;}
+.ch-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:2px;margin-top:40px;}
+.ch-card{background:var(--card-bg);padding:32px;}
+.ch-num{font-family:'Montserrat',sans-serif;font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--accent);margin-bottom:12px;}
+.ch-title{font-family:'Montserrat',sans-serif;font-size:15px;font-weight:800;letter-spacing:-.02em;color:var(--ink);margin-bottom:8px;line-height:1.3;}
+.ch-desc{font-size:13px;color:var(--ink-soft);line-height:1.6;font-weight:300;}
+.img{width:100%;border-radius:8px;box-shadow:0 8px 40px rgba(22,21,26,.12);display:block;}
+.img-sm{width:100%;border-radius:6px;box-shadow:0 4px 20px rgba(22,21,26,.1);display:block;}
+.img-flat{width:100%;display:block;border-radius:4px;}
+.lbl{font-size:11px;font-weight:500;letter-spacing:.06em;color:var(--ink-ghost);margin-top:10px;text-transform:uppercase;}
+.bfa{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px;margin-top:40px;}
+.bfa-item{position:relative;}
+.badge{position:absolute;top:12px;left:12px;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:4px 12px;border-radius:100px;z-index:2;}
+.badge.bef{background:rgba(22,21,26,.75);color:rgba(255,255,255,.6);}
+.badge.mid{background:rgba(107,78,175,.85);color:white;}
+.badge.aft{background:var(--accent);color:white;}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-top:40px;}
+.ba-item{position:relative;overflow:hidden;}
+.ba-item img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;border-radius:4px;}
+.plat{margin-top:56px;}
+.plat-lbl{font-family:'Montserrat',sans-serif;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:8px;}
+.plat-title{font-family:'Montserrat',sans-serif;font-size:20px;font-weight:800;letter-spacing:-.02em;margin-bottom:12px;color:var(--ink);}
+.plat-desc{font-size:15px;line-height:1.75;color:var(--ink-soft);font-weight:300;max-width:680px;margin-bottom:24px;}
+.ds-grid{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-top:32px;}
+.ds-img{width:100%;display:block;border-radius:4px;box-shadow:0 2px 12px rgba(22,21,26,.08);}
+.out-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:40px;}
+.out-card{background:var(--ink);color:white;padding:40px;}
+.out-card.lt{background:var(--card-bg);}
+.out-num{font-family:'Montserrat',sans-serif;font-size:44px;font-weight:900;letter-spacing:-.03em;color:white;line-height:1;}
+.out-card.lt .out-num{color:var(--accent);}
+.out-desc{font-size:14px;color:rgba(255,255,255,.5);margin-top:8px;line-height:1.5;font-weight:300;}
+.out-card.lt .out-desc{color:var(--ink-soft);}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:32px;}
+.tag{font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;padding:6px 14px;border-radius:100px;border:1px solid rgba(22,21,26,.14);color:var(--ink-soft);}
+.next-wrap{background:var(--card-bg);padding:80px 56px;display:flex;align-items:center;justify-content:space-between;gap:40px;}
+.next-lbl{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-ghost);margin-bottom:12px;}
+.next-title{font-family:'Montserrat',sans-serif;font-size:clamp(20px,2.5vw,30px);font-weight:800;letter-spacing:-.025em;color:var(--ink);}
+.next-btn{display:inline-flex;align-items:center;gap:10px;padding:16px 32px;background:var(--accent);color:white;font-size:14px;font-weight:500;border-radius:100px;text-decoration:none;transition:background .2s,transform .2s;flex-shrink:0;}
+.next-btn:hover{background:var(--accent-mid);transform:translateY(-2px);}
+footer{padding:28px 56px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid rgba(22,21,26,.08);}
+footer p{font-size:13px;color:var(--ink-ghost);}
+.fl{display:flex;gap:24px;}
+.fl a{font-size:13px;color:var(--ink-soft);text-decoration:none;transition:color .2s;}
+.fl a:hover{color:var(--ink);}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease;}
+.reveal.visible{opacity:1;transform:none;}
+.d1{transition-delay:.1s;}.d2{transition-delay:.2s;}.d3{transition-delay:.3s;}
+@media(max-width:900px){
+  nav{padding:16px 24px;}
+  .case-hero{padding:120px 24px 60px;}
+  .body{padding:0 24px;}
+  .two,.three,.two-tight,.ch-grid,.ba,.out-grid,.bfa,.ds-grid{grid-template-columns:1fr;}
+  .next-wrap{flex-direction:column;align-items:flex-start;padding:60px 24px;}
+  footer{flex-direction:column;gap:16px;padding:24px;}
+  .hero-meta{gap:24px;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-back">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8L10 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Back to work
+  </a>
+  <a href="index.html" class="nav-logo">Hanna Prakapovich</a>
+</nav>
+
+<section class="case-hero">
+  <div class="hero-bg"></div>
+  <p class="hero-label">Case study · 01</p>
+  <div class="nda">🔒 NDA — details anonymised where required</div>
+  <h1 class="hero-title">Five products.<br><span class="a">One design system.</span><br>Zero room for error.</h1>
+  <div class="hero-meta">
+    <div><div class="ml">Company</div><div class="mv">Interactio</div></div>
+    <div><div class="ml">Timeline</div><div class="mv">Jun 2021 – Jan 2024</div></div>
+    <div><div class="ml">My role</div><div class="mv">Senior Product Designer</div></div>
+    <div><div class="ml">Domain</div><div class="mv">SaaS · Enterprise · GovTech</div></div>
+  </div>
+</section>
+
+<div class="body">
+
+<section class="sec reveal">
+  <div class="two">
+    <div>
+      <p class="ey">Setting the scene</p>
+      <h2 class="sh">A $30M investment and five products that didn't speak the same language</h2>
+      <p class="sb">Interactio provides remote simultaneous interpretation — live, real-time translation during events, conferences, and institutional meetings. Their clients range from <strong>global enterprises, government bodies, and media organisations to faith communities</strong> — anywhere live interpretation is critical and cannot fail mid-session.</p>
+      <p class="sb">I joined in June 2021, right after the company raised $30M to invest in product quality. There were <strong>five separate web platforms plus a mobile app</strong> serving conference participants, professional interpreters, event organizers, moderators, and on-site staff. Each had grown independently, with no shared design language.</p>
+      <div class="tags">
+        <span class="tag">Product Design</span><span class="tag">Design System 0→1</span><span class="tag">UX Research</span><span class="tag">Brand Integration</span><span class="tag">Stakeholder Alignment</span><span class="tag">Process Design</span>
+      </div>
+    </div>
+    <div>
+      <div class="callout"><p><strong>Scale:</strong> Interactio operates in 70+ countries. Their platform has hosted 18,000+ events with 390,000+ participants — including organisations where every session is broadcast, recorded, and legally documented. There is no margin for a confusing UI.</p></div>
+      <img src="images-interactio/participant-console.png" class="img" alt="Participant console" style="margin-top:24px;"/>
+      <p class="lbl">Participant console — live session with screen sharing</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec reveal">
+  <p class="ey">What we walked into</p>
+  <h2 class="sh">The design system foundation <span class="a">needed to be rebuilt</span> — so we did it ourselves</h2>
+  <p class="sb">A design system had been started with an external partner. After a thorough review it became clear the output wasn't ready to serve five platforms at the quality level the product demanded — component logic was inconsistent, documentation was missing, and patterns didn't hold up across different contexts.</p>
+  <p class="sb"><strong>We took it in-house and started fresh.</strong> That meant building from scratch under real time pressure, while product teams were actively shipping.</p>
+  <div class="ch-grid">
+    <div class="ch-card reveal d1"><p class="ch-num">Challenge 01</p><h3 class="ch-title">Five platforms with no shared visual language</h3><p class="ch-desc">Each product had evolved independently — different fonts, colours, patterns — despite being used by the same people in the same session.</p></div>
+    <div class="ch-card reveal d2"><p class="ch-num">Challenge 02</p><h3 class="ch-title">No design processes in a developer-led org</h3><p class="ch-desc">Before I arrived, the product was entirely developer-driven. No design workflows, no handoff standards, no shared language between design and engineering.</p></div>
+    <div class="ch-card reveal d3"><p class="ch-num">Challenge 03</p><h3 class="ch-title">Enterprise clients can't absorb radical change overnight</h3><p class="ch-desc">Trained interpreters working live sessions can't relearn tools between meetings. Change had to be phased strategically to avoid disruption.</p></div>
+  </div>
+</section>
+
+<section class="sec reveal">
+  <p class="ey">The approach</p>
+  <h2 class="sh">We changed the visual layer first. Then the UX structure. <span class="a">By design.</span></h2>
+  <p class="sb">Rather than shipping a full redesign at once, we introduced a deliberate two-phase approach. First: a <strong>visual face-lift</strong> — aligning typography, colour, and iconography to the new brand without touching the UX structure. This let users and clients adapt gradually without disruption to live workflows.</p>
+  <p class="sb">Only once the visual layer was stable did we move into the full UX redesign — restructuring flows, information architecture, and interaction patterns. This sequencing was a <strong>risk management decision</strong>, not a creative compromise.</p>
+  <div class="bfa">
+    <div class="bfa-item">
+      <span class="badge bef">Before</span>
+      <img src="images-interactio/before.png" class="img-flat" alt="Before"/>
+      <p class="lbl" style="margin-top:8px;">Legacy platform — original UI</p>
+    </div>
+    <div class="bfa-item">
+      <span class="badge mid">Face-lift</span>
+      <img src="images-interactio/face-lift.png" class="img-flat" alt="Face-lift"/>
+      <p class="lbl" style="margin-top:8px;">Phase 1 — brand aligned, UX unchanged</p>
+    </div>
+    <div class="bfa-item">
+      <span class="badge aft">After</span>
+      <img src="images-interactio/after.png" class="img-flat" alt="After"/>
+      <p class="lbl" style="margin-top:8px;">Phase 2 — full UX redesign</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec reveal">
+  <p class="ey">The work</p>
+  <h2 class="sh">Three platforms redesigned end-to-end. Three completely different users.</h2>
+  <p class="sb">Beyond the face-lift, we did full UX redesigns of the three most critical platforms — each serving a different mental model and set of stakes.</p>
+
+  <div class="plat">
+    <p class="plat-lbl">Platform 01</p>
+    <h3 class="plat-title">Participant Console</h3>
+    <p class="plat-desc">The main conference experience for attendees — supporting live interpretation, breakout rooms, and hand-raise moderation while feeling as natural as any video call tool. The join flow was completely rebuilt to reduce friction before the session even starts.</p>
+    <div class="three">
+      <div><img src="images-interactio/join-form.png" class="img-sm" alt="Join form"/><p class="lbl">Pre-session registration</p></div>
+      <div><img src="images-interactio/device-setup.png" class="img-sm" alt="Device setup"/><p class="lbl">Device & audio check</p></div>
+      <div><img src="images-interactio/live-session.png" class="img-sm" alt="Live session"/><p class="lbl">Live session view</p></div>
+    </div>
+  </div>
+
+  <div class="plat">
+    <p class="plat-lbl">Platform 02</p>
+    <h3 class="plat-title">Interpreter Console</h3>
+    <p class="plat-desc">Professional interpreters work under extreme cognitive load — switching languages, monitoring booth partners, signalling availability, and tracking active time simultaneously. The interface had to support their workflow, not compete with it.</p>
+    <div class="two-tight">
+      <div><img src="images-interactio/interpreter-console.png" class="img-sm" alt="Interpreter console"/><p class="lbl">Active translation — language switching</p></div>
+      <div><img src="images-interactio/interpreter-chat.png" class="img-sm" alt="Interpreter chat"/><p class="lbl">Booth partners — quick reply chat</p></div>
+    </div>
+  </div>
+
+  <div class="plat">
+    <p class="plat-lbl">Platform 03</p>
+    <h3 class="plat-title">Event Management Dashboard</h3>
+    <p class="plat-desc">Organizers configure sessions, assign interpreters to language rooms, manage attendees, and monitor live events. The old interface had no hierarchy and no status visibility. The redesign introduced a clear task flow and real-time overview.</p>
+    <div class="ba" style="height:400px;">
+      <div class="ba-item">
+        <span class="badge bef">Before</span>
+        <img src="images-interactio/old-organizer-dashboard.png" alt="Old organizer dashboard"/>
+      </div>
+      <div class="ba-item">
+        <span class="badge aft">After</span>
+        <img src="images-interactio/new-organizer-view.png" alt="New organizer view"/>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec reveal">
+  <div class="two">
+    <div>
+      <p class="ey">The foundation</p>
+      <h2 class="sh">A design system built from scratch — fully documented, production-ready</h2>
+      <p class="sb">The Interactio Design System v1.0 was built in-house to serve five platforms with fundamentally different visual contexts: a dark-mode interpreter console, a light participant interface, and a data-heavy organizer dashboard.</p>
+      <p class="sb">Every component was documented with <strong>full state coverage</strong> — default, hover, active, disabled, error, and context-specific states. Figma plugins were integrated to keep the system in sync with production. WCAG accessibility compliance was built in from the start.</p>
+      <div class="callout" style="margin-top:28px;"><p><strong>Impact:</strong> One shared design language across all platforms. Dev handoff became predictable. New components could be shipped consistently by any team — without back-and-forth on spacing, colour tokens, or interaction behaviour.</p></div>
+    </div>
+    <div>
+      <div class="ds-grid">
+        <div><img src="images-interactio/select-dropdown.png" class="ds-img" alt="Select / Dropdown"/><p class="lbl">Select / Dropdown</p></div>
+        <div><img src="images-interactio/grid-system.png" class="ds-img" alt="Grid system"/><p class="lbl">Grid system</p></div>
+        <div><img src="images-interactio/layout-patterns.png" class="ds-img" alt="Layout patterns"/><p class="lbl">Layout patterns</p></div>
+        <div><img src="images-interactio/modal-dialog.png" class="ds-img" alt="Modal / Dialog"/><p class="lbl">Modal / Dialog</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec reveal">
+  <p class="ey">What came out of it</p>
+  <h2 class="sh">The platform became the <span class="a">preferred choice</span> — not just the available one</h2>
+  <p class="sb">After the redesign, Interactio strengthened its position with major enterprise and institutional clients. In competitive environments where multiple vendors are required by protocol, Interactio became the platform organisations actively selected — not just used by default.</p>
+  <div class="out-grid">
+    <div class="out-card"><div class="out-num">6</div><div class="out-desc">Platforms brought under one design system (5 web + mobile app)</div></div>
+    <div class="out-card lt"><div class="out-num">v1.0</div><div class="out-desc">Design system built from scratch — documented, WCAG-compliant, Figma plugin integrated</div></div>
+    <div class="out-card lt"><div class="out-num">3</div><div class="out-desc">Platforms fully redesigned end-to-end — participant, interpreter, and organizer</div></div>
+    <div class="out-card"><div class="out-num">70+</div><div class="out-desc">Countries where the redesigned platform is actively used</div></div>
+  </div>
+</section>
+
+</div>
+
+<div class="next-wrap">
+  <div><p class="next-lbl">Next case study</p><h3 class="next-title">Bringing AI into a platform where learning is the product</h3></div>
+  <a href="#" class="next-btn">See case 02 →</a>
+</div>
+
+<footer>
+  <p>© 2026 Hanna Prakapovich</p>
+  <div class="fl"><a href="https://linkedin.com/in/hannaprakapovich">LinkedIn</a><a href="/cdn-cgi/l/email-protection#92fcf3e6f3feebf3e2e0f3f9f3e2fde4fbf1fad2f5fff3fbfebcf1fdff">Email</a></div>
+</footer>
+
+<script>
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visible'); obs.unobserve(e.target); } });
+}, {threshold: 0.1});
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+window.addEventListener('scroll', () => {
+  document.querySelector('nav') && (document.querySelector('nav').classList.toggle('scrolled', window.scrollY > 20));
+});
+</script>
+</body>
+</html>

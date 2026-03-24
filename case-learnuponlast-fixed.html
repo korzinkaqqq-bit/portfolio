@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>LearnUpon — Case Study · Hanna Prakapovich</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet"/>
+<style>
+:root{--bg:#F8F7F4;--ink:#16151A;--ink-soft:#5E5C66;--ink-ghost:#AEACB6;--accent:#6B4EAF;--accent-mid:#8B6FCA;--accent-light:#EDE8F8;--card-bg:#EEEAF6;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:22px 56px;background:rgba(248,247,244,0.92);backdrop-filter:blur(14px);border-bottom:1px solid rgba(22,21,26,0.08);}
+.nav-logo{font-family:'Montserrat',sans-serif;font-size:16px;font-weight:700;color:var(--ink);text-decoration:none;}
+.nav-back{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink-soft);text-decoration:none;transition:color .2s;}
+.nav-back:hover{color:var(--ink);}
+.nav-back:hover svg{transform:translateX(-3px);}
+.nav-back svg{transition:transform .2s;}
+.hero{min-height:92vh;background:var(--ink);color:white;display:flex;flex-direction:column;justify-content:flex-end;padding:140px 56px 80px;position:relative;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 75% 35%,rgba(107,78,175,.3) 0%,transparent 55%),radial-gradient(ellipse at 15% 75%,rgba(26,127,90,.12) 0%,transparent 50%);}
+.hero-label{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-mid);margin-bottom:24px;display:flex;align-items:center;gap:12px;opacity:0;animation:fadeUp .6s .2s forwards;}
+.hero-label::before{content:'';width:28px;height:1px;background:var(--accent-mid);}
+.hero-title{font-family:'Montserrat',sans-serif;font-size:clamp(38px,5.5vw,74px);font-weight:900;line-height:1;letter-spacing:-.03em;max-width:960px;margin-bottom:40px;opacity:0;animation:fadeUp .7s .35s forwards;}
+.hero-title .a{color:var(--accent-mid);}
+.nda{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);padding:6px 14px;border-radius:100px;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:32px;width:fit-content;}
+.hero-meta{display:flex;gap:48px;flex-wrap:wrap;padding-top:40px;border-top:1px solid rgba(255,255,255,.1);opacity:0;animation:fadeUp .6s .55s forwards;}
+.ml{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:6px;}
+.mv{font-size:15px;color:rgba(255,255,255,.85);}
+.body{max-width:1200px;margin:0 auto;padding:0 56px;}
+.sec{padding:96px 0;}
+.sec+.sec{border-top:1px solid rgba(22,21,26,.08);}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;}
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px;}
+.ey{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:16px;display:flex;align-items:center;gap:10px;}
+.ey::before{content:'';width:20px;height:1px;background:var(--accent);}
+.sh{font-family:'Montserrat',sans-serif;font-size:clamp(24px,2.8vw,38px);font-weight:800;line-height:1.1;letter-spacing:-.025em;color:var(--ink);margin-bottom:28px;max-width:720px;}
+.sh .a{color:var(--accent);}
+.sb{font-size:15px;line-height:1.8;color:var(--ink-soft);font-weight:300;max-width:680px;margin-bottom:16px;}
+.sb strong{color:var(--ink);font-weight:500;}
+.callout{background:var(--accent-light);border-left:3px solid var(--accent);padding:20px 24px;border-radius:0 6px 6px 0;margin:20px 0;}
+.callout p{font-size:13px;line-height:1.7;color:var(--ink-soft);font-weight:300;}
+.callout p strong{color:var(--accent);font-weight:600;}
+.stat-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-top:56px;}
+.stat-card{background:var(--ink);padding:32px 24px;}
+.stat-num{font-family:'Montserrat',sans-serif;font-size:clamp(28px,3vw,44px);font-weight:900;letter-spacing:-.03em;color:white;line-height:1;margin-bottom:8px;}
+.stat-num sup{font-size:.5em;vertical-align:super;}
+.stat-desc{font-size:12px;color:rgba(255,255,255,.4);line-height:1.5;font-weight:300;}
+.stat-card.lt{background:var(--card-bg);}
+.stat-card.lt .stat-num{color:var(--accent);}
+.stat-card.lt .stat-desc{color:var(--ink-soft);}
+.init{margin-top:64px;}
+.init+.init{border-top:1px solid rgba(22,21,26,.08);padding-top:64px;}
+.init-header{display:flex;align-items:flex-start;gap:20px;margin-bottom:32px;}
+.init-n{font-family:'Montserrat',sans-serif;font-size:56px;font-weight:900;line-height:1;letter-spacing:-.04em;color:var(--accent);flex-shrink:0;min-width:80px;}
+.init-title{font-family:'Montserrat',sans-serif;font-size:clamp(20px,2.2vw,28px);font-weight:800;letter-spacing:-.025em;color:var(--ink);line-height:1.1;margin-bottom:6px;}
+.init-sub{font-size:13px;color:var(--ink-ghost);font-weight:300;}
+.ppo{display:grid;grid-template-columns:1fr 1fr 1fr;gap:2px;margin-top:32px;}
+.ppo-card{padding:28px;}
+.ppo-card.prob{background:#F2EDED;}
+.ppo-card.proc{background:var(--card-bg);}
+.ppo-card.out{background:var(--ink);color:white;}
+.ppo-lbl{font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-ghost);margin-bottom:10px;}
+.ppo-card.out .ppo-lbl{color:rgba(255,255,255,.3);}
+.ppo-h{font-family:'Montserrat',sans-serif;font-size:14px;font-weight:800;color:var(--ink);margin-bottom:8px;line-height:1.3;}
+.ppo-card.out .ppo-h{color:white;}
+.ppo-b{font-size:13px;color:var(--ink-soft);line-height:1.65;font-weight:300;}
+.ppo-card.out .ppo-b{color:rgba(255,255,255,.5);}
+.ppo-m{font-family:'Montserrat',sans-serif;font-size:30px;font-weight:900;color:var(--accent-mid);margin-top:12px;line-height:1;}
+.m2{display:grid;grid-template-columns:1fr 1fr;gap:2px;}
+.img-row{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-top:24px;}
+.global-search-media{margin-top:32px;}
+.global-search-image{width:min(50%,720px);display:block;margin:0 auto;border-radius:8px;box-shadow:0 4px 24px rgba(22,21,26,.1);}
+.global-search-media .lbl{width:min(50%,720px);margin:12px auto 0;}
+.m-card{padding:24px;}
+.m-num{font-family:'Montserrat',sans-serif;font-size:32px;font-weight:900;line-height:1;}
+.lbl{font-size:11px;font-weight:500;letter-spacing:.06em;color:var(--ink-ghost);margin-top:8px;text-transform:uppercase;}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px;}
+.tag{font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;padding:6px 14px;border-radius:100px;border:1px solid rgba(22,21,26,.14);color:var(--ink-soft);}
+.next-wrap{background:var(--card-bg);padding:80px 56px;display:flex;align-items:center;justify-content:space-between;gap:40px;}
+.next-lbl{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-ghost);margin-bottom:12px;}
+.next-title{font-family:'Montserrat',sans-serif;font-size:clamp(20px,2.5vw,30px);font-weight:800;letter-spacing:-.025em;color:var(--ink);}
+.next-btn{display:inline-flex;align-items:center;gap:10px;padding:16px 32px;background:var(--accent);color:white;font-size:14px;font-weight:500;border-radius:100px;text-decoration:none;transition:background .2s,transform .2s;flex-shrink:0;}
+.next-btn:hover{background:var(--accent-mid);transform:translateY(-2px);}
+footer{padding:28px 56px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid rgba(22,21,26,.08);}
+footer p{font-size:13px;color:var(--ink-ghost);}
+.fl{display:flex;gap:24px;}
+.fl a{font-size:13px;color:var(--ink-soft);text-decoration:none;}
+.fl a:hover{color:var(--ink);}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease;}
+.reveal.visible{opacity:1;transform:none;}
+.d1{transition-delay:.1s;}.d2{transition-delay:.2s;}.d3{transition-delay:.3s;}
+@media(max-width:900px){
+  nav,footer,.body,.hero,.next-wrap{padding-left:24px;padding-right:24px;}
+  .hero{padding-top:120px;padding-bottom:60px;}
+  .two,.three,.stat-strip,.ppo,.m2,.img-row{grid-template-columns:1fr;}
+  .global-search-image,.global-search-media .lbl{width:100%;}
+  .next-wrap{flex-direction:column;align-items:flex-start;padding-top:60px;padding-bottom:60px;}
+  .hero-meta{gap:24px;}
+  .init-n{font-size:36px;min-width:56px;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class='nav-back' href='/'>
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8L10 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Back to work
+  </a>
+  <a class='nav-logo' href='/'>Hanna Prakapovich</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <p class="hero-label">Case study · 02</p>
+  <div class="nda">🔒 NDA — details anonymised where required</div>
+  <h1 class="hero-title">15 months.<br><span class="a">5 initiatives.</span><br>One platform that finally worked.</h1>
+  <div class="hero-meta">
+    <div><div class="ml">Company</div><div class="mv">LearnUpon</div></div>
+    <div><div class="ml">Timeline</div><div class="mv">Apr 2024 – Jul 2025</div></div>
+    <div><div class="ml">My role</div><div class="mv">Senior Product Designer</div></div>
+    <div><div class="ml">Domain</div><div class="mv">B2B SaaS · LMS</div></div>
+    
+  </div>
+</section>
+
+<div class="body">
+
+<section class="sec reveal">
+  <div class="two">
+    <div>
+      <p class="ey">The platform</p>
+      <h2 class="sh">Years of known UX debt — <span class="a">finally addressed</span></h2>
+      <p class="sb">LearnUpon is a B2B LMS serving companies delivering learning to employees, clients, and partners. When I joined, the most-used flows had significant friction: course navigation confused learners, reporting generated 25% of all support tickets, and search hadn't kept pace with user expectations.</p>
+      <p class="sb">I worked as Senior Product Designer across <strong>five high-impact initiatives</strong> — each with its own discovery, research, and delivery cycle. Every solution had to work within existing technical constraints.</p>
+      <div class="tags">
+        <span class="tag">UX Research</span><span class="tag">JTBD</span><span class="tag">Lyssna · LoopPanel</span><span class="tag">Pendo</span><span class="tag">Design System</span>
+      </div>
+    </div>
+  </div>
+  <div class="stat-strip">
+    <div class="stat-card lt"><div class="stat-num">5</div><div class="stat-desc">Product initiatives over 15 months</div></div>
+    <div class="stat-card"><div class="stat-num">70<sup>%</sup></div><div class="stat-desc">Fewer report-related support tickets</div></div>
+    <div class="stat-card"><div class="stat-num">87<sup>%</sup></div><div class="stat-desc">Preferred redesigned course flow</div></div>
+    <div class="stat-card lt"><div class="stat-num">135</div><div class="stat-desc">Usability test participants</div></div>
+  </div>
+</section>
+
+<section class="sec reveal">
+  <p class="ey">The work</p>
+  <h2 class="sh">Five problems. Five focused solutions.</h2>
+
+  <!-- 01 -->
+  <div class="init">
+    <div class="init-header">
+      <div class="init-n">01</div>
+      <div>
+        <h3 class="init-title">Learner Redesign — Discovery Phase</h3>
+        <p class="init-sub">Foundation for the platform's largest redesign</p>
+      </div>
+    </div>
+    <div class="two">
+      <div>
+        <p class="sb">Over 60% of customers were still on legacy UI, fragmenting the experience. I ran a structured discovery sprint — auditing JIRA, Productboard, and user complaints, then facilitating an affinity-mapping workshop with Support and Success.</p>
+        <p class="sb">From there: <strong>16 structured interviews</strong>, a JTBD framework to reframe friction into actionable hypotheses, and a validated PRD ready for phased rollout.</p>
+        <div class="callout"><p><strong>Key finding:</strong> 80%+ of users had never intentionally used the calendar. Most couldn't distinguish completed from enrolled courses — or courses from learner paths.</p></div>
+        <div style="display:flex;gap:24px;flex-wrap:wrap;margin-top:16px;">
+          <div><div style="font-family:'Montserrat',sans-serif;font-size:28px;font-weight:900;color:var(--accent);line-height:1;">35%</div><div style="font-size:12px;color:var(--ink-soft);margin-top:4px;">Target: less discovery time</div></div>
+          <div><div style="font-family:'Montserrat',sans-serif;font-size:28px;font-weight:900;color:var(--accent);line-height:1;">40%</div><div style="font-size:12px;color:var(--ink-soft);margin-top:4px;">Target: support ticket drop</div></div>
+        </div>
+      </div>
+      <div>
+        <img src="images-learnupon/affinity-mapping.png" style="width:100%;display:block;border-radius:8px;box-shadow:0 4px 24px rgba(22,21,26,.1);" alt="Miro affinity mapping board"/>
+        <p class="lbl">Discovery workshop — Dashboard & Catalog pain point mapping</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 02 -->
+  <div class="init">
+    <div class="init-header">
+      <div class="init-n">02</div>
+      <div>
+        <h3 class="init-title">Course Progression UX Improvements</h3>
+        <p class="init-sub">High-impact fixes without expanding dev scope</p>
+      </div>
+    </div>
+    <div class="ppo" style="margin-top:48px;">
+      <div class="ppo-card prob">
+        <p class="ppo-lbl">Problem</p>
+        <h4 class="ppo-h">Lost in your own course</h4>
+        <p class="ppo-b">No clear sense of position in a module. Mobile controls ate 20% of screen space. Completion screen had no next step. Navigation links to Dashboard were missing.</p>
+      </div>
+      <div class="ppo-card proc">
+        <p class="ppo-lbl">Approach</p>
+        <h4 class="ppo-h">Targeted fixes, validated at scale</h4>
+        <p class="ppo-b">Visual progress bars, cleaner module navigation, redesigned completion screen with CTA, mobile-optimised layout. Validated with <strong>135 participants</strong> across two iteration rounds.</p>
+      </div>
+      <div class="ppo-card out">
+        <p class="ppo-lbl">Outcome</p>
+        <h4 class="ppo-h">Shipped and greenlit</h4>
+        <div class="ppo-m">87%</div>
+        <p class="ppo-b" style="margin-top:4px;">Preferred new flow</p>
+        <div class="ppo-m" style="margin-top:14px;">~30%</div>
+        <p class="ppo-b" style="margin-top:4px;">Fewer completion tickets</p>
+        <div class="ppo-m" style="margin-top:14px;">+25%</div>
+        <p class="ppo-b" style="margin-top:4px;">Mobile satisfaction</p>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-top:40px;">
+      <div>
+        <img src="images-learnupon/course-module-progress.png" style="width:100%;display:block;border-radius:8px;box-shadow:0 4px 24px rgba(22,21,26,.1);" alt="Course module with progress bar"/>
+        <p class="lbl">Redesigned course module — visual progress + navigation</p>
+      </div>
+      <div>
+        <img src="images-learnupon/course-completion.png" style="width:100%;display:block;border-radius:8px;box-shadow:0 4px 24px rgba(22,21,26,.1);" alt="Course completion screen"/>
+        <p class="lbl">Completion screen — clear next steps & certificate download</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 03 -->
+  <div class="init">
+    <div class="init-header">
+      <div class="init-n">03</div>
+      <div>
+        <h3 class="init-title">Reporting System Redesign</h3>
+        <p class="init-sub">25% of all support requests — from one broken area</p>
+      </div>
+    </div>
+    <div class="two">
+      <div>
+        <p class="sb">Users were merging data exports in Excel to answer basic questions. No contextual filters, no reusable views. Discovery started with an audit of <strong>~15k+ support tickets</strong> and 15 interviews with admins.</p>
+        <p class="sb">The solution extended existing structures — smart modular filters, field customisation, saved presets, and visible data logic. Pendo walkthroughs were implemented to onboard users to the new flow.</p>
+      </div>
+      <div class="m2" style="align-content:start;">
+          <div class="m-card" style="background:var(--ink);"><div class="m-num" style="color:white;">50%</div><div style="font-size:12px;color:rgba(255,255,255,.4);margin-top:6px;font-weight:300;">Faster report creation</div></div>
+          <div class="m-card" style="background:var(--card-bg);"><div class="m-num" style="color:var(--accent);">70%</div><div style="font-size:12px;color:var(--ink-soft);margin-top:6px;font-weight:300;">Fewer report tickets</div></div>
+      </div>
+    </div>
+    <div class="img-row">
+      <div>
+  <img src="images-learnupon/build-report-filter.png" style="width:100%;display:block;border-radius:8px;box-shadow:0 4px 24px rgba(22,21,26,.1);" alt="Build report — filter view"/>
+        <p class="lbl">Report builder — smart contextual filters</p>
+      </div>
+      <div>
+  <img src="images-learnupon/create-report-fields.png" style="width:100%;display:block;border-radius:8px;box-shadow:0 4px 24px rgba(22,21,26,.1);" alt="Create report — field selection"/>
+        <p class="lbl">Field-level customisation + live preview</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 04 -->
+  <div class="init">
+    <div class="init-header">
+      <div class="init-n">04</div>
+      <div>
+        <h3 class="init-title">Global Search Redesign — AI + Unified</h3>
+        <p class="init-sub">From exact-match and fragmented to semantic and role-aware</p>
+      </div>
+    </div>
+    <div class="ppo">
+      <div class="ppo-card prob">
+        <p class="ppo-lbl">Problem</p>
+        <h4 class="ppo-h">Search that failed its users</h4>
+        <p class="ppo-b">1,200+ search tickets since 2023. Exact-match failed natural language. Admins and learners had entirely separate search mechanisms. No saved filters, no session memory.</p>
+      </div>
+      <div class="ppo-card proc">
+        <p class="ppo-lbl">Approach</p>
+        <h4 class="ppo-h">One bar. Every page. AI-powered.</h4>
+        <p class="ppo-b">Designed with engineering from day one. One unified bar, natural language support, role-specific filters with saved state, semantic result grouping by content type (course, user, report).</p>
+      </div>
+      <div class="ppo-card out">
+        <p class="ppo-lbl">Validation</p>
+        <h4 class="ppo-h">Benchmarks confirmed</h4>
+        <div class="ppo-m">3×</div>
+        <p class="ppo-b" style="margin-top:4px;">Faster task completion</p>
+        <div class="ppo-m" style="margin-top:14px;">5×</div>
+        <p class="ppo-b" style="margin-top:4px;">Fewer clicks</p>
+        <div class="ppo-m" style="margin-top:14px;">87%</div>
+        <p class="ppo-b" style="margin-top:4px;">Preferred new flow</p>
+      </div>
+    </div>
+    <div class="global-search-media">
+      <img class="global-search-image" src="images-learnupon/global-search-admin.png" alt="Global search — admin view"/>
+      <p class="lbl">Unified search — semantic results grouped by type, role-specific filters</p>
+    </div>
+  </div>
+
+  <!-- 05 -->
+  <div class="init">
+    <div class="init-header">
+      <div class="init-n">05</div>
+      <div>
+        <h3 class="init-title">Design System Documentation</h3>
+        <p class="init-sub">The work that made all the other work more consistent</p>
+      </div>
+    </div>
+    <div class="two">
+      <div>
+        <p class="sb">I personally wrote and maintained documentation for every design pattern across the platform — edge cases, interaction logic, accessibility rules, usage examples. Updated in parallel with every new component shipped.</p>
+        <p class="sb"><strong>Practical impact:</strong> designers onboarded faster, engineers had a reliable reference, QA had clear acceptance criteria. Fewer revision cycles, more predictable delivery.</p>
+      </div>
+      <div>
+        <img src="images-learnupon/design-system-foundations.png" style="width:100%;display:block;border-radius:8px;box-shadow:0 4px 24px rgba(22,21,26,.1);" alt="Design system foundations overview"/>
+        <p class="lbl">Component library — Foundations & Global patterns</p>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+</div>
+
+<div class="next-wrap">
+  <div><p class="next-lbl">Next case study</p><h3 class="next-title">Redesigning search and travel planning for a global booking platform</h3></div>
+  <a href="#" class="next-btn">See case 03 →</a>
+</div>
+
+<footer>
+  <p>© 2026 Hanna Prakapovich</p>
+  <div class="fl"><a href="https://linkedin.com/in/hannaprakapovich">LinkedIn</a><a href="/cdn-cgi/l/email-protection#117f7065707d68706163707a70617e6778727951767c70787d3f727e7c">Email</a></div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+const obs=new IntersectionObserver(e=>{e.forEach(i=>{if(i.isIntersecting){i.target.classList.add('visible');}});},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
